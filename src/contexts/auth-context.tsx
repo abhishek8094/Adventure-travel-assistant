@@ -11,6 +11,7 @@ type AuthContextValue = {
   loadError: string | null;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string, displayName: string) => Promise<boolean>;
+  resetPasswordForEmail: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -82,6 +83,15 @@ export function AuthProvider({ children }: PropsWithChildren) {
           throw error;
         }
         return data.session !== null;
+      },
+      resetPasswordForEmail: async (email) => {
+        if (!supabase) {
+          throw new Error('Connect a Supabase project before resetting your password.');
+        }
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+        if (error) {
+          throw error;
+        }
       },
       signOut: async () => {
         if (!supabase) {

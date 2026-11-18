@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -10,6 +11,7 @@ import {
   Notice,
   PageHeading,
   Pill,
+  PrimaryButton,
 } from '@/components/adventure-ui';
 import { getAdventures } from '@/lib/adventure-service';
 import { filterAdventures } from '@/lib/adventure-filters';
@@ -62,6 +64,8 @@ export default function ExploreScreen() {
         title="Explore"
         subtitle="A good adventure can start with one small search."
       />
+
+      <PrimaryButton onPress={() => router.push('/ai-places')}>✨ Find places with AI</PrimaryButton>
 
       <View style={[styles.searchBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         <TextInput
