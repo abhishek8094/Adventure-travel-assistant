@@ -40,6 +40,8 @@ designed for client use; row-level security is what protects user data.
 - Create an account with email and password.
 - Save adventures and create trips associated with your account.
 - Add/remove adventures on a trip and delete a trip.
+- Get AI-generated adventure inspiration and discover real outdoor locations
+  with Google Places.
 - Choose light, dark, or system appearance from the **Account** tab.
 - Use the custom Wild Roam app icon, favicon, and animated launch screen.
 - Enforce account ownership in Supabase row-level security.
@@ -65,6 +67,28 @@ EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
 `.env` is ignored by git. Do not commit credentials. When configuration is
 missing, the app continues to show bundled sample adventures and displays a
 setup prompt for account-only features.
+
+## AI place discovery
+
+The **Find places with AI** action in Explore requires a signed-in user and a
+deployed Supabase Edge Function. It returns AI-generated inspiration and
+real-world listings from Google Places; AI ideas are not verified trail
+listings or live safety reports.
+
+1. Enable the Google Places API (New) for a Google Cloud project and create a
+   restricted API key. Enable OpenAI API access and create an API key.
+2. Authenticate and link the Supabase CLI to your project, then set the
+   provider keys as server-side secrets and deploy the function:
+
+   ```sh
+   supabase secrets set OPENAI_API_KEY=your-openai-key GOOGLE_MAPS_API_KEY=your-google-places-key
+   supabase functions deploy place-assistant
+   ```
+
+   `OPENAI_MODEL` is optional and defaults to `gpt-4o-mini`. Never add either
+   provider key to the mobile app or an `EXPO_PUBLIC_` variable. The function
+   requires a valid Supabase user session and returns a warning if one provider
+   is unavailable.
 
 ## Development checks
 

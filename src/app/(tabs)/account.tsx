@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -146,6 +147,16 @@ export default function AccountScreen() {
             onSubmitEditing={() => void submit()}
             returnKeyType="go"
           />
+          {!isCreatingAccount ? (
+            <PrimaryButton
+              variant="quiet"
+              onPress={() => {
+                setMessage(null);
+                router.push('/forgot-password');
+              }}>
+              Forgot password?
+            </PrimaryButton>
+          ) : null}
           <PrimaryButton
             onPress={() => void submit()}
             loading={isSubmitting}

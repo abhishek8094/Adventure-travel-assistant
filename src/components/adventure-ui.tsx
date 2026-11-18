@@ -208,18 +208,41 @@ export function PrimaryButton({
 export function TextField({
   label,
   style,
+  secureTextEntry,
   ...props
 }: TextInputProps & { label: string }) {
   const { colors } = useAppTheme();
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const isPasswordField = secureTextEntry === true;
+
   return (
     <View style={styles.fieldGroup}>
       <Text style={[styles.fieldLabel, { color: colors.text }]}>{label}</Text>
-      <TextInput
-        {...props}
-        placeholderTextColor={colors.muted}
-        style={[styles.textField, { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text }, style]}
-        accessibilityLabel={label}
-      />
+      <View style={styles.fieldInputWrap}>
+        <TextInput
+          {...props}
+          secureTextEntry={isPasswordField ? !isPasswordVisible : secureTextEntry}
+          placeholderTextColor={colors.muted}
+          style={[
+            styles.textField,
+            isPasswordField && styles.textFieldWithToggle,
+            { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text },
+            style,
+          ]}
+          accessibilityLabel={label}
+        />
+        {isPasswordField ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={isPasswordVisible ? 'Hide password' : 'Show password'}
+            onPress={() => setIsPasswordVisible((current) => !current)}
+            style={styles.passwordToggle}>
+            <Text style={[styles.passwordToggleText, { color: colors.primary }]}>
+              {isPasswordVisible ? '🙈 Hide' : '👁 Show'}
+            </Text>
+          </Pressable>
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -614,6 +637,9 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
   },
+  fieldInputWrap: {
+    position: 'relative',
+  },
   textField: {
     minHeight: 50,
     paddingHorizontal: 15,
@@ -624,6 +650,23 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.card,
     color: Palette.ink,
     fontSize: 15,
+  },
+  textFieldWithToggle: {
+    paddingRight: 68,
+  },
+  passwordToggle: {
+    position: 'absolute',
+    right: 12,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 8,
+  },
+  passwordToggleText: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.2,
   },
   pill: {
     alignSelf: 'flex-start',

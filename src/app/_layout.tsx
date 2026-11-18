@@ -32,6 +32,7 @@ function ThemedNavigation() {
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="adventure/[id]" />
             <Stack.Screen name="trips/[id]" />
+            <Stack.Screen name="ai-places" />
           </Stack>
           <AnimatedSplashOverlay />
         </SavedAdventuresProvider>

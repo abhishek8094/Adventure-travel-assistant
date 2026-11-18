@@ -28,7 +28,9 @@ an Expo and backend-driven app, not as a specification for this product.
 4. A signed-in traveler can save ideas and create a trip with dates, destination,
    and a short description.
 5. A traveler can add saved ideas to a trip and view the trip plan later.
-6. Empty, loading, offline, and error states explain what is happening and offer
+6. A signed-in traveler can request AI-generated adventure inspiration and
+   search verified place listings for a destination.
+7. Empty, loading, offline, and error states explain what is happening and offer
    a useful next action.
 
 The first release does not provide emergency response, guarantee trail
@@ -44,6 +46,7 @@ guidance.
 - **Trips**: trip list and trip creation.
 - **Trip detail**: dates, destination, notes, and planned adventures.
 - **Account**: sign-in, profile basics, and sign-out.
+- **AI places**: destination-based AI inspiration plus Google Places listings.
 
 Use Expo Router for navigation. Keep route screens in `src/app/` and reusable
 components, data access, and domain logic outside it.
@@ -53,6 +56,8 @@ components, data access, and domain logic outside it.
 - **Mobile app**: Expo, React Native, TypeScript, and Expo Router, extending the
   existing project rather than replacing its starter setup all at once.
 - **Backend**: Supabase Auth and Postgres for account and trip data.
+- **AI place discovery**: OpenAI and Google Places API called only from a
+  JWT-protected Supabase Edge Function; provider keys remain server-side.
 - **Adventure content**: start with a small, curated dataset. Decide whether it
   is bundled seed data or Supabase-managed content before implementation.
 - **Images**: use Supabase Storage only if the app needs user- or
@@ -194,6 +199,6 @@ Enable Row Level Security (RLS) on every user-owned table.
 - Who curates adventure content, and how will updates be published?
 - Which authentication methods are needed for the first release?
 - Should trip planning work offline in the MVP?
-- Is the assistant expected to generate recommendations with AI? If so, define
-  the provider, budget, source-of-truth data, and safeguards in a separate
-  decision before implementation.
+- AI place discovery uses OpenAI for general inspiration and Google Places for
+  real-world listings. AI output is not authoritative; users must verify
+  access, conditions, and safety details with official local sources.
